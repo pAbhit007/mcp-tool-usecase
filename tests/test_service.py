@@ -1,8 +1,8 @@
 """State transitions, funding math, insufficient funds, retries, validation (spec §2, §6)."""
 
 import pytest
-
 from conftest import fund, snapshot
+
 from funding import service
 from funding.errors import FundingError
 
@@ -130,7 +130,7 @@ def test_cannot_reject_approved_request(conn, as_, new_request):
     ("fund_id", None),
 ])
 def test_invalid_create_inputs_are_rejected(conn, as_, field, value):
-    args = dict(participant_id="p_bridge_1", fund_id="f_bridge_rent", purpose="rent", amount_cents=30_000)
+    args = {"participant_id": "p_bridge_1", "fund_id": "f_bridge_rent", "purpose": "rent", "amount_cents": 30_000}
     args[field] = value
     err = expect_error("VALIDATION_ERROR", service.create_request, conn, as_("cw_ana"), **args)
     assert err.details["field"] == field

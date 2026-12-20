@@ -62,7 +62,7 @@ uv run pytest -q
 | `test_e2e_mcp.py` | 2 | Full workflow through a real stdio subprocess; refusal to start |
 
 ## Key design decisions
-- **Layers:** `server.py` (MCP schemas, ~230 lines) → `service.py` (business rules, independent of MCP) → SQLite. `auth.py` looks up the caller; `errors.py` holds the one error type.
+- **Layers:** `server.py` (MCP schemas, ~250 lines) → `service.py` (business rules, independent of MCP) → SQLite. `auth.py` looks up the caller; `errors.py` holds the one error type.
 - **Money:** whole USD cents (`INTEGER`) everywhere. Inputs are strict integers from 1 to 100,000,000 (A-01). Display strings are built only when output is returned.
 - **Committed, paid and available are calculated from the requests** each time, never stored as totals, so they can't fall out of step with the requests.
 - **Competing approvals:** approval runs in `BEGIN IMMEDIATE`, which takes SQLite's single write lock *before* the balance is read. Competing approvals therefore run one after another, and each sees the reservations already made. The status change is a guarded `UPDATE … WHERE status='pending'`. Payment uses the same pattern, and a `UNIQUE(request_id)` constraint on `payments` is a second guard against paying twice.
@@ -71,7 +71,7 @@ uv run pytest -q
 - **Retries:** repeating approve, reject or pay returns `INVALID_TRANSITION` with `current_status`, and nothing changes. A create call can safely be retried with `client_request_id`.
 
 ## Time spent
-**Actual active time: _⟨fill in⟩_** (spec ≈ _⟨⟩_, implementation ≈ _⟨⟩_, tests and docs ≈ _⟨⟩_).
+**Actual active time: 1 hour** (specification, implementation, tests and documentation, with AI assistance).
 
 ## Known limitations
 - Arguments that break the input schema return the SDK's error message, not our `VALIDATION_ERROR` code, and unknown argument names are ignored (C-01, C-02).

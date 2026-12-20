@@ -236,7 +236,7 @@ Every case starts from fresh seed data. "→" means the expected outcome. "State
 | T3 | `auth.py`: Caller lookup + `require_role` | T2 | unit tests for known, unknown and missing identity | AC-13 |
 | T4 | `service.py`: create / approve / reject / pay / reads / summary, with typed errors | T2, T3 | service tests pass | AC-01…12, 14, 15, 17 |
 | T5 | Concurrency test | T4 | AC-16 passes 20 times in a row | AC-16 |
-| T6 | `server.py`: FastMCP tools, Pydantic input/output models, mapping from errors to MCP results, logs to stderr | T4 | `tools/list` shows 10 tools with schemas | — |
+| T6 | `server.py`: MCP SDK tools (`MCPServer`), Pydantic input/output models, mapping from errors to MCP results, logs to stderr | T4 | `tools/list` shows 10 tools with schemas | — |
 | T7 | E2E test + `scripts/demo_client.py` | T6 | stdio test passes; demo prints the final summary | AC-19 |
 | T8 | Docs: README, TRACEABILITY, AI_WORKFLOW, SPEC_CHANGES | T7 | each requirement ID maps to code and a test | full `pytest` run, results pasted |
 

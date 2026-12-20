@@ -78,7 +78,7 @@ def test_full_workflow_over_stdio(db_path):
 def test_server_refuses_to_start_without_valid_identity(db_path):
     for staff_id in (None, "nobody"):
         p = params(db_path, staff_id)
-        proc = subprocess.run([p.command, *p.args], env=p.env, input="", capture_output=True,
+        proc = subprocess.run([p.command, *p.args], env=p.env, input="", capture_output=True, check=False,
                               text=True, timeout=30)
         assert proc.returncode == 2
         assert proc.stdout == ""  # nothing leaks onto the protocol channel

@@ -1,8 +1,8 @@
 """Identity, role restrictions and nonprofit boundaries (SEC-01..04, spec §5)."""
 
 import pytest
-
 from conftest import snapshot
+
 from funding import service
 from funding.auth import resolve_caller
 from funding.errors import FundingError
